@@ -417,3 +417,5 @@ FodyWeavers.xsd
 *.msix
 *.msm
 *.msp
+
+.claude/worktrees/
