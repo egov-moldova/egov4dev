@@ -132,17 +132,17 @@ DocType: **eu.europa.ec.eudi.pid.1**
 | resident_state | The state, province, district, or local area where the user to whom the person identification data relates currently resides. Optional. | tstr |
 | resident_city | The municipality, city, town, or village where the user to whom the person identification data relates currently resides. Optional. | tstr |
 | resident_postal_code | The postal code of the place where the user to whom the person identification data relates currently resides. Optional. | tstr |
-| resident_street | The name of the street where the user to whom the person identification data relates currently resides. Optional. | tstr |
-| resident_house_number | The house number where the user to whom the person identification data relates currently resides, including any affix or suffix. Optional. | tstr |
+| resident_street | The name of the street where the user to whom the person identification data relates currently resides, including the house number with any affix or suffix. Optional. | tstr |
 | personal_administrative_number | A value assigned to the natural person that is unique among all personal administrative numbers issued by the provider of person identification data. In case of Moldova, this is the same as IDNP. Optional. | tstr |
-| portrait | Facial image of the wallet user compliant with ISO 19794-5 or ISO 39794 specifications. | bstr |
+| portrait | Facial image of the wallet user compliant with ISO 19794-5 or ISO 39794 specifications. Always present, but empty when the image is not available. | bstr |
 | sex | Values shall be one of the following: 0 = not known; 1 = male; 2 = female; 3 = other; 4 = inter; 5 = diverse; 6 = open; 9 = not applicable. For values 0, 1, 2 and 9, ISO/IEC 5218 applies. | uint |
+| issuance_date | Date of issue. Optional. | full-date |
 | expiry_date | Date of expiry. Optional. | full-date |
 | issuing_authority | Issuing authority | tstr |
 | issuing_country | Issuing country |  |
-| document_number | Document identifier (complete, series and number) | tstr |
+| attestation_legal_category | Legal category of the attestation. The value is always "PID". Optional. | tstr |
 
-The **place_of_birth** object has the following fields:
+The **place_of_birth** object has the following fields, at least one of which is present:
 
 | Identifier | Definition | Encoding |
 |---|---|---|

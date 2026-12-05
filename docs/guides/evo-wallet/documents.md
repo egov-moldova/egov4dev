@@ -132,17 +132,17 @@ DocType: **eu.europa.ec.eudi.pid.1**
 | resident_state | Statul, provincia, districtul sau zona locală în care își are în prezent reședința utilizatorul căruia îi aparțin datele de identificare a persoanei. Opțional. | tstr |
 | resident_city | Localitatea, orașul sau satul în care își are în prezent reședința utilizatorul căruia îi aparțin datele de identificare a persoanei. Opțional. | tstr |
 | resident_postal_code | Codul poștal al locului în care își are în prezent reședința utilizatorul căruia îi aparțin datele de identificare a persoanei. Opțional. | tstr |
-| resident_street | Denumirea străzii în care își are în prezent reședința utilizatorul căruia îi aparțin datele de identificare a persoanei. Opțional. | tstr |
-| resident_house_number | Numărul casei în care își are în prezent reședința utilizatorul căruia îi aparțin datele de identificare a persoanei, inclusiv orice prefix sau sufix. Opțional. | tstr |
+| resident_street | Denumirea străzii în care își are în prezent reședința utilizatorul căruia îi aparțin datele de identificare a persoanei, inclusiv numărul casei cu orice prefix sau sufix. Opțional. | tstr |
 | personal_administrative_number | O valoare atribuită persoanei fizice, unică printre toate numerele administrative personale emise de furnizorul datelor de identificare a persoanei. În cazul Moldovei, aceasta corespunde IDNP-ului. Opțional. | tstr |
-| portrait | Imaginea facială a utilizatorului portofelului, conformă cu specificațiile ISO 19794-5 sau ISO 39794. | bstr |
+| portrait | Imaginea facială a utilizatorului portofelului, conformă cu specificațiile ISO 19794-5 sau ISO 39794. Câmp întotdeauna prezent, dar gol atunci când imaginea nu este disponibilă. | bstr |
 | sex | Valorile trebuie să fie una dintre următoarele: 0 = necunoscut; 1 = masculin; 2 = feminin; 3 = altul; 4 = inter; 5 = divers; 6 = deschis; 9 = nu se aplică. Pentru valorile 0, 1, 2 și 9, se aplică ISO/IEC 5218. | uint |
+| issuance_date | Data eliberării. Opțional. | full-date |
 | expiry_date | Data expirării. Opțional. | full-date |
 | issuing_authority | Autoritatea emitentă | tstr |
 | issuing_country | Țara emitentă |  |
-| document_number | Identificatorul documentului (complet, serie și număr) | tstr |
+| attestation_legal_category | Categoria juridică a atestării. Valoarea este întotdeauna „PID”. Opțional. | tstr |
 
-Obiectul **place_of_birth** are următoarele câmpuri:
+Obiectul **place_of_birth** are următoarele câmpuri, dintre care cel puțin unul este prezent:
 
 | Identifier | Definition | Encoding |
 |---|---|---|
