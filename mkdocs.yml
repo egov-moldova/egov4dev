@@ -1,6 +1,14 @@
+# NOTE: the site is built and published ONLY by the GitHub Actions workflow
+# .github/workflows/pages.yml (MkDocs + Material), automatically on every push
+# to main. In GitHub, Settings -> Pages -> Source must stay "GitHub Actions".
+# If it is set to "Deploy from a branch", a Jekyll build runs in parallel and
+# can overwrite this site, so the live pages lose the theme and look broken.
+# If that happens, check that setting first, then re-run the workflow manually.
+
 site_name: eGov4Dev
 site_url: https://egov-moldova.github.io/egov4dev/
 
+# Page structure / navigation. Add new pages here, otherwise they are not in the menu.
 nav:
   - Platforms and services: platforms/index.md
   - Connection procedure: platforms/procedure.md
