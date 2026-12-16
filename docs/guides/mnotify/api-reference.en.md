@@ -245,7 +245,7 @@ For errors resulting from REST requests, MNotify returns standard HTTP Status co
 | Member | Type | Required/Optional | Description |
 |--------|------|-------------------|-------------|
 | ID | uuid | Required | Notification unique identifier |
-| Status | [NotificationStatus](reference-values.md#notificationstatus) | Required | Notification status |
+| Status | [NotificationStatus](values-and-rules.md#notificationstatus) | Required | Notification status |
 | CreatedAt | datetime | Required | Date and time when the Notification was requested |
 | LastUpdatedAt | datetime | Required | Date and time when the status of the Notification was changed |
 | CreatedBy | string | Required | Identity of the Sender |
@@ -256,7 +256,7 @@ For errors resulting from REST requests, MNotify returns standard HTTP Status co
 | Member | Type | Required/Optional | Description |
 |--------|------|-------------------|-------------|
 | Id | uuid | Required | Notification unique identifier |
-| Status | [NotificationStatus](reference-values.md#notificationstatus) | Required | Notification status |
+| Status | [NotificationStatus](values-and-rules.md#notificationstatus) | Required | Notification status |
 | Recipients | RecipientMessagesDto[] | Optional | List of recipients with resolved messages per channel preferences |
 
 ### RecipientMessagesDto
@@ -274,8 +274,8 @@ For errors resulting from REST requests, MNotify returns standard HTTP Status co
 |--------|------|-------------------|-------------|
 | MessageId | uuid | Required | Notification Message unique identifier |
 | Subject | string | Required | The message subject. Same as the Notification request subject |
-| Status | [NotificationStatus](reference-values.md#notificationstatus) | Required | Notification status |
-| Channel | [Channel](reference-values.md#channel) | Required | Enumeration of the Channel through the message sent |
+| Status | [NotificationStatus](values-and-rules.md#notificationstatus) | Required | Notification status |
+| Channel | [Channel](values-and-rules.md#channel) | Required | Enumeration of the Channel through the message sent |
 | CreatedAt | datetime | Required | Date and time when the Notification was requested |
 | LastUpdatedAt | datetime | Required | Date and time when the status of the Notification was changed |
 | CreatedBy | string | Required | Identity of the Sender |
@@ -286,10 +286,10 @@ For errors resulting from REST requests, MNotify returns standard HTTP Status co
 | Member | Type | Required/Optional | Description |
 |--------|------|-------------------|-------------|
 | UserId | string | Optional | The field should be completed with the user IDNP in case the notification sender is not a system notification |
-| Subject | ContentLanguage | Required | The notification subject. See [length limits](#length-limits) |
-| Body | ContentLanguage | Required | The notification body. HTML is accepted, using only the [allowed tags](#html-in-the-message-body); inline CSS is stripped. See [length limits](#length-limits) |
-| BodyShort | ContentLanguage | Required | The notification short message. It should be sent through instant message channels in multiple languages. See [length limits](#length-limits) |
-| Priority | [Priority](reference-values.md#priority) | Required | The priority of notification. It is Enumerable. |
+| Subject | ContentLanguage | Required | The notification subject. See [length limits](values-and-rules.md#length-limits) |
+| Body | ContentLanguage | Required | The notification body. HTML is accepted, using only the [allowed tags](values-and-rules.md#html-in-the-message-body); inline CSS is stripped. See [length limits](values-and-rules.md#length-limits) |
+| BodyShort | ContentLanguage | Required | The notification short message. It should be sent through instant message channels in multiple languages. See [length limits](values-and-rules.md#length-limits) |
+| Priority | [Priority](values-and-rules.md#priority) | Required | The priority of notification. It is Enumerable. |
 | Template | ContentTemplate | Optional | The notification template to be used for the notification message |
 | Recipients | RecipientIdentifierDto[] | Required | The list of recipients for the notification |
 | ResolutionPolicy | IdrPolicy | Optional | The resolution policy helps to identify the recipient from IDNO, Cadastral Number IDNV, and vehicle plate number |
@@ -315,7 +315,7 @@ For errors resulting from REST requests, MNotify returns standard HTTP Status co
 | Member | Type | Required/Optional | Description |
 |--------|------|-------------------|-------------|
 | Value | string | Required | Contact value. For example, if the type is Email, then a value should be a valid email contact |
-| Type | string | Required | Type can take a string value of [Channel](reference-values.md#channel) enumerator |
+| Type | string | Required | Type can take a string value of [Channel](values-and-rules.md#channel) enumerator |
 
 ### IdrPolicy
 
@@ -354,56 +354,12 @@ For errors resulting from REST requests, MNotify returns standard HTTP Status co
 |--------|------|-------------------|-------------|
 | Name | string (50) | Required | The template name |
 | Description | string | Required | The Template description |
-| Subject | ContentLanguage | Required | The template notification subject. See [length limits](#length-limits) |
-| Body | ContentLanguage | Required | The template notification body. HTML is accepted, using only the [allowed tags](#html-in-the-message-body); inline CSS is stripped. See [length limits](#length-limits) |
-| BodyShort | ContentLanguage | Required | The template notification short body. See [length limits](#length-limits) |
+| Subject | ContentLanguage | Required | The template notification subject. See [length limits](values-and-rules.md#length-limits) |
+| Body | ContentLanguage | Required | The template notification body. HTML is accepted, using only the [allowed tags](values-and-rules.md#html-in-the-message-body); inline CSS is stripped. See [length limits](values-and-rules.md#length-limits) |
+| BodyShort | ContentLanguage | Required | The template notification short body. See [length limits](values-and-rules.md#length-limits) |
 
 ---
 
-## Reference values
+## Values and rules
 
-The values of the `Priority`, `NotificationStatus` and `Channel` enumerations are described on the [Reference values](reference-values.md) page.
-
----
-
-## Validation rules
-
-| Field name | Validation conditions |
-|------------|----------------------|
-| IDNP | strictly 13 digits |
-| Mail address | caracter@caracter.caracter<br>addresses in the .ru domain are not allowed |
-| Attachments per message | maximum 20 |
-| Attachment size | maximum 10 MB per attachment |
-| Message field lengths (campaign name, subject, body, push title and text) | See [Message content rules](#message-content-rules) |
-| Cancel the notification request | the notification request can not be canceled if:<br>- the notification channel does not support it<br>- the notification was already delivered |
-
-## Message content rules
-
-These rules apply to notification requests (`POST /api/Notification`) and to templates (`POST /api/Template`, `PUT /api/Template/{id}`).
-
-### Length limits
-
-| Field | Limit |
-|-------|-------|
-| Campaign name | 60 characters |
-| Subject | 41 characters |
-| Body | 4000 characters |
-| BodyShort | 800 characters |
-| Push notification title (web push, EVO app) | 40 characters |
-| Push notification text (web push, EVO app) | 400 characters |
-
-### HTML in the message body
-
-The `Body` field accepts HTML. Use only the tags listed below.
-
-| Category | Tags |
-|----------|------|
-| Text and structure | `<p>`, `<br>`, `<div>`, `<span>`, `<blockquote>`, `<hr>` |
-| Formatting | `<strong>`, `<b>`, `<em>`, `<i>`, `<u>`, `<s>` |
-| Headings | `<h1>`, `<h2>`, `<h3>`, `<h4>`, `<h5>`, `<h6>` |
-| Lists | `<ul>`, `<ol>`, `<li>` |
-| Links | `<a>` |
-| Tables | `<table>`, `<caption>`, `<colgroup>`, `<col>`, `<thead>`, `<tbody>`, `<tfoot>`, `<tr>`, `<th>`, `<td>` |
-
-!!! warning "No inline CSS"
-    Do not use inline CSS. Every `style` attribute is stripped from the message before delivery, so colours, fonts, spacing and any layout that depends on them will not appear to the recipient. Format content only with the tags above.
+The values of the enumerations (`Priority`, `NotificationStatus`, `Channel`), the validation rules, the length limits and the allowed HTML tags are described on the [Values and rules](values-and-rules.md) page.

@@ -245,7 +245,7 @@ Pentru erorile rezultate din cererile REST, MNotify returnează coduri de stare 
 | Membru | Tip | Obligatoriu/Opțional | Descriere |
 |--------|------|-------------------|-------------|
 | ID | uuid | Obligatoriu | Identificatorul unic al notificării |
-| Status | [NotificationStatus](reference-values.md#notificationstatus) | Obligatoriu | Statusul notificării |
+| Status | [NotificationStatus](values-and-rules.md#notificationstatus) | Obligatoriu | Statusul notificării |
 | CreatedAt | datetime | Obligatoriu | Data și ora la care a fost solicitată notificarea |
 | LastUpdatedAt | datetime | Obligatoriu | Data și ora la care s-a modificat statusul notificării |
 | CreatedBy | string | Obligatoriu | Identitatea expeditorului |
@@ -256,7 +256,7 @@ Pentru erorile rezultate din cererile REST, MNotify returnează coduri de stare 
 | Membru | Tip | Obligatoriu/Opțional | Descriere |
 |--------|------|-------------------|-------------|
 | Id | uuid | Obligatoriu | Identificatorul unic al notificării |
-| Status | [NotificationStatus](reference-values.md#notificationstatus) | Obligatoriu | Statusul notificării |
+| Status | [NotificationStatus](values-and-rules.md#notificationstatus) | Obligatoriu | Statusul notificării |
 | Recipients | RecipientMessagesDto[] | Opțional | Lista destinatarilor cu mesajele rezolvate în funcție de preferințele de canal |
 
 ### RecipientMessagesDto
@@ -274,8 +274,8 @@ Pentru erorile rezultate din cererile REST, MNotify returnează coduri de stare 
 |--------|------|-------------------|-------------|
 | MessageId | uuid | Obligatoriu | Identificatorul unic al mesajului de notificare |
 | Subject | string | Obligatoriu | Subiectul mesajului. Identic cu subiectul cererii de notificare |
-| Status | [NotificationStatus](reference-values.md#notificationstatus) | Obligatoriu | Statusul notificării |
-| Channel | [Channel](reference-values.md#channel) | Obligatoriu | Enumerarea canalului prin care a fost trimis mesajul |
+| Status | [NotificationStatus](values-and-rules.md#notificationstatus) | Obligatoriu | Statusul notificării |
+| Channel | [Channel](values-and-rules.md#channel) | Obligatoriu | Enumerarea canalului prin care a fost trimis mesajul |
 | CreatedAt | datetime | Obligatoriu | Data și ora la care a fost solicitată notificarea |
 | LastUpdatedAt | datetime | Obligatoriu | Data și ora la care s-a modificat statusul notificării |
 | CreatedBy | string | Obligatoriu | Identitatea expeditorului |
@@ -286,10 +286,10 @@ Pentru erorile rezultate din cererile REST, MNotify returnează coduri de stare 
 | Membru | Tip | Obligatoriu/Opțional | Descriere |
 |--------|------|-------------------|-------------|
 | UserId | string | Opțional | Câmpul trebuie completat cu IDNP-ul utilizatorului, în cazul în care expeditorul notificării nu este o notificare de sistem |
-| Subject | ContentLanguage | Obligatoriu | Subiectul notificării. Consultați [limitele de lungime](#limite-de-lungime) |
-| Body | ContentLanguage | Obligatoriu | Corpul notificării. Se acceptă HTML, folosind doar [tag-urile permise](#html-in-corpul-mesajului); CSS-ul inline este eliminat. Consultați [limitele de lungime](#limite-de-lungime) |
-| BodyShort | ContentLanguage | Obligatoriu | Mesajul scurt al notificării. Trebuie transmis prin canalele de mesagerie instantanee, în mai multe limbi. Consultați [limitele de lungime](#limite-de-lungime) |
-| Priority | [Priority](reference-values.md#priority) | Obligatoriu | Prioritatea notificării. Este o enumerare. |
+| Subject | ContentLanguage | Obligatoriu | Subiectul notificării. Consultați [limitele de lungime](values-and-rules.md#limite-de-lungime) |
+| Body | ContentLanguage | Obligatoriu | Corpul notificării. Se acceptă HTML, folosind doar [tag-urile permise](values-and-rules.md#html-in-corpul-mesajului); CSS-ul inline este eliminat. Consultați [limitele de lungime](values-and-rules.md#limite-de-lungime) |
+| BodyShort | ContentLanguage | Obligatoriu | Mesajul scurt al notificării. Trebuie transmis prin canalele de mesagerie instantanee, în mai multe limbi. Consultați [limitele de lungime](values-and-rules.md#limite-de-lungime) |
+| Priority | [Priority](values-and-rules.md#priority) | Obligatoriu | Prioritatea notificării. Este o enumerare. |
 | Template | ContentTemplate | Opțional | Șablonul de notificare care urmează a fi utilizat pentru mesajul de notificare |
 | Recipients | RecipientIdentifierDto[] | Obligatoriu | Lista destinatarilor notificării |
 | ResolutionPolicy | IdrPolicy | Opțional | Politica de rezolvare ajută la identificarea destinatarului din IDNO, Numărul Cadastral IDNV și numărul de înmatriculare al vehiculului |
@@ -315,7 +315,7 @@ Pentru erorile rezultate din cererile REST, MNotify returnează coduri de stare 
 | Membru | Tip | Obligatoriu/Opțional | Descriere |
 |--------|------|-------------------|-------------|
 | Value | string | Obligatoriu | Valoarea de contact. De exemplu, dacă tipul este Email, valoarea trebuie să fie o adresă de e-mail validă |
-| Type | string | Obligatoriu | Type poate avea o valoare string din enumerarea [Channel](reference-values.md#channel) |
+| Type | string | Obligatoriu | Type poate avea o valoare string din enumerarea [Channel](values-and-rules.md#channel) |
 
 ### IdrPolicy
 
@@ -354,56 +354,12 @@ Pentru erorile rezultate din cererile REST, MNotify returnează coduri de stare 
 |--------|------|-------------------|-------------|
 | Name | string (50) | Obligatoriu | Denumirea șablonului |
 | Description | string | Obligatoriu | Descrierea șablonului |
-| Subject | ContentLanguage | Obligatoriu | Subiectul notificării din șablon. Consultați [limitele de lungime](#limite-de-lungime) |
-| Body | ContentLanguage | Obligatoriu | Corpul notificării din șablon. Se acceptă HTML, folosind doar [tag-urile permise](#html-in-corpul-mesajului); CSS-ul inline este eliminat. Consultați [limitele de lungime](#limite-de-lungime) |
-| BodyShort | ContentLanguage | Obligatoriu | Corpul scurt al notificării din șablon. Consultați [limitele de lungime](#limite-de-lungime) |
+| Subject | ContentLanguage | Obligatoriu | Subiectul notificării din șablon. Consultați [limitele de lungime](values-and-rules.md#limite-de-lungime) |
+| Body | ContentLanguage | Obligatoriu | Corpul notificării din șablon. Se acceptă HTML, folosind doar [tag-urile permise](values-and-rules.md#html-in-corpul-mesajului); CSS-ul inline este eliminat. Consultați [limitele de lungime](values-and-rules.md#limite-de-lungime) |
+| BodyShort | ContentLanguage | Obligatoriu | Corpul scurt al notificării din șablon. Consultați [limitele de lungime](values-and-rules.md#limite-de-lungime) |
 
 ---
 
-## Valori de referință
+## Valori și reguli
 
-Valorile enumerărilor `Priority`, `NotificationStatus` și `Channel` sunt descrise în pagina [Valori de referință](reference-values.md).
-
----
-
-## Reguli de validare
-
-| Denumire câmp | Condiții de validare |
-|------------|----------------------|
-| IDNP | strict 13 cifre |
-| Adresă de e-mail | caracter@caracter.caracter<br>adresele din domeniul .ru nu sunt permise |
-| Atașamente per mesaj | maximum 20 |
-| Dimensiunea atașamentului | maximum 10 MB per atașament |
-| Lungimea câmpurilor mesajului (denumirea campaniei, subiect, corp, titlul și textul notificării push) | Consultați [Reguli privind conținutul mesajelor](#reguli-privind-continutul-mesajelor) |
-| Anularea cererii de notificare | cererea de notificare nu poate fi anulată dacă:<br>- canalul de notificare nu suportă această operațiune<br>- notificarea a fost deja livrată |
-
-## Reguli privind conținutul mesajelor
-
-Aceste reguli se aplică cererilor de notificare (`POST /api/Notification`) și șabloanelor (`POST /api/Template`, `PUT /api/Template/{id}`).
-
-### Limite de lungime
-
-| Câmp | Limită |
-|------|--------|
-| Denumirea campaniei | 60 de caractere |
-| Subiect | 41 de caractere |
-| Body | 4000 de caractere |
-| BodyShort | 800 de caractere |
-| Titlul notificării push (web push, aplicația EVO) | 40 de caractere |
-| Textul notificării push (web push, aplicația EVO) | 400 de caractere |
-
-### HTML în corpul mesajului
-
-Câmpul `Body` acceptă HTML. Folosiți doar tag-urile din lista de mai jos.
-
-| Categorie | Tag-uri |
-|-----------|---------|
-| Text și structură | `<p>`, `<br>`, `<div>`, `<span>`, `<blockquote>`, `<hr>` |
-| Formatare | `<strong>`, `<b>`, `<em>`, `<i>`, `<u>`, `<s>` |
-| Titluri | `<h1>`, `<h2>`, `<h3>`, `<h4>`, `<h5>`, `<h6>` |
-| Liste | `<ul>`, `<ol>`, `<li>` |
-| Link-uri | `<a>` |
-| Tabele | `<table>`, `<caption>`, `<colgroup>`, `<col>`, `<thead>`, `<tbody>`, `<tfoot>`, `<tr>`, `<th>`, `<td>` |
-
-!!! warning "Fără CSS inline"
-    Nu utilizați CSS inline. Atributele `style` sunt eliminate din mesaj înainte de livrare, astfel încât culorile, fonturile, spațierea și orice aranjare în pagină care depinde de acestea nu vor apărea la destinatar. Formatați conținutul doar cu tag-urile de mai sus.
+Valorile enumerărilor (`Priority`, `NotificationStatus`, `Channel`), regulile de validare, limitele de lungime și tag-urile HTML permise sunt descrise în pagina [Valori și reguli](values-and-rules.md).

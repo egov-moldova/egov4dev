@@ -52,7 +52,7 @@ curl -X 'POST' \
 9d871bac-f99c-4123-be7b-b391009a59db
 ```
 
-Pentru a trimite un corp HTML, folosiți doar [tag-urile permise](api-reference.md#html-in-corpul-mesajului) și nu utilizați CSS inline:
+Pentru a trimite un corp HTML, folosiți doar [tag-urile permise](values-and-rules.md#html-in-corpul-mesajului) și nu utilizați CSS inline:
 
 ```json
  "body": {
