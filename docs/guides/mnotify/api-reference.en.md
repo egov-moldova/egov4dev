@@ -286,14 +286,14 @@ For errors resulting from REST requests, MNotify returns standard HTTP Status co
 | Member | Type | Required/Optional | Description |
 |--------|------|-------------------|-------------|
 | UserId | string | Optional | The field should be completed with the user IDNP in case the notification sender is not a system notification |
-| Subject | ContentLanguage | Required | The notification subject |
-| Body | ContentLanguage | Required | The notification body. The HTML raw is accepted |
-| BodyShort | ContentLanguage | Required | The notification short message. It should be sent through instant message channels in multiple languages |
+| Subject | ContentLanguage | Required | The notification subject. See [length limits](#length-limits) |
+| Body | ContentLanguage | Required | The notification body. HTML is accepted, using only the [allowed tags](#html-in-the-message-body); inline CSS is stripped. See [length limits](#length-limits) |
+| BodyShort | ContentLanguage | Required | The notification short message. It should be sent through instant message channels in multiple languages. See [length limits](#length-limits) |
 | Priority | Priority | Required | The priority of notification. It is Enumerable. |
 | Template | ContentTemplate | Optional | The notification template to be used for the notification message |
 | Recipients | RecipientIdentifierDto[] | Required | The list of recipients for the notification |
 | ResolutionPolicy | IdrPolicy | Optional | The resolution policy helps to identify the recipient from IDNO, Cadastral Number IDNV, and vehicle plate number |
-| Attachments | Attachment[] | Optional | The notification attachments. Limited formats are allowed (.jpeg,.jpg,.png,.txt,.pdf,.csv,.xls). The maximum size of attachments should not be greater than 10 Mb. |
+| Attachments | Attachment[] | Optional | The notification attachments. Limited formats are allowed (.jpeg,.jpg,.png,.txt,.pdf,.csv,.xls). Up to 20 attachments are accepted per message. The maximum size of a single attachment is 10 MB. |
 
 ### ContentTemplate
 
@@ -354,9 +354,9 @@ For errors resulting from REST requests, MNotify returns standard HTTP Status co
 |--------|------|-------------------|-------------|
 | Name | string (50) | Required | The template name |
 | Description | string | Required | The Template description |
-| Subject | ContentLanguage | Required | The template notification subject |
-| Body | ContentLanguage | Required | The template notification body |
-| BodyShort | ContentLanguage | Required | The template notification short body |
+| Subject | ContentLanguage | Required | The template notification subject. See [length limits](#length-limits) |
+| Body | ContentLanguage | Required | The template notification body. HTML is accepted, using only the [allowed tags](#html-in-the-message-body); inline CSS is stripped. See [length limits](#length-limits) |
+| BodyShort | ContentLanguage | Required | The template notification short body. See [length limits](#length-limits) |
 
 ---
 
@@ -389,9 +389,8 @@ For errors resulting from REST requests, MNotify returns standard HTTP Status co
 | Member | Description |
 |--------|-------------|
 | Email | The notification delivery channel is e-mail. |
-| SMS | The notification delivery channel is a SMS message. |
-| Viber | The notification delivery channel is viber. |
 | Web push | The notification delivery channel is browser(web push). |
+| EVO app | The notification delivery channel is a push notification to the EVO app. Not all institutions are allowed to send push notifications. |
 | MCabinet | The notification is sent to MCabinet. |
 
 ---
@@ -401,7 +400,39 @@ For errors resulting from REST requests, MNotify returns standard HTTP Status co
 | Field name | Validation conditions |
 |------------|----------------------|
 | IDNP | strictly 13 digits |
-| Mail address | caracter@caracter.caracter |
-| Mail body size | without attachment - 15 MB<br>with attachments - 10 MB |
-| Subject length | mail - 41 characters<br>SMS - 160 characters |
+| Mail address | caracter@caracter.caracter<br>addresses in the .ru domain are not allowed |
+| Attachments per message | maximum 20 |
+| Attachment size | maximum 10 MB per attachment |
+| Message field lengths (campaign name, subject, body, push title and text) | See [Message content rules](#message-content-rules) |
 | Cancel the notification request | the notification request can not be canceled if:<br>- the notification channel does not support it<br>- the notification was already delivered |
+
+## Message content rules
+
+These rules apply to notification requests (`POST /api/Notification`) and to templates (`POST /api/Template`, `PUT /api/Template/{id}`).
+
+### Length limits
+
+| Field | Limit |
+|-------|-------|
+| Campaign name | 60 characters |
+| Subject | 41 characters |
+| Body | 4000 characters |
+| BodyShort | 800 characters |
+| Push notification title (web push, EVO app) | 40 characters |
+| Push notification text (web push, EVO app) | 400 characters |
+
+### HTML in the message body
+
+The `Body` field accepts HTML. Use only the tags listed below.
+
+| Category | Tags |
+|----------|------|
+| Text and structure | `<p>`, `<br>`, `<div>`, `<span>`, `<blockquote>`, `<hr>` |
+| Formatting | `<strong>`, `<b>`, `<em>`, `<i>`, `<u>`, `<s>` |
+| Headings | `<h1>`, `<h2>`, `<h3>`, `<h4>`, `<h5>`, `<h6>` |
+| Lists | `<ul>`, `<ol>`, `<li>` |
+| Links | `<a>` |
+| Tables | `<table>`, `<caption>`, `<colgroup>`, `<col>`, `<thead>`, `<tbody>`, `<tfoot>`, `<tr>`, `<th>`, `<td>` |
+
+!!! warning "No inline CSS"
+    Do not use inline CSS. Every `style` attribute is stripped from the message before delivery, so colours, fonts, spacing and any layout that depends on them will not appear to the recipient. Format content only with the tags above.

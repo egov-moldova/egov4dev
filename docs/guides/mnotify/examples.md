@@ -52,6 +52,16 @@ curl -X 'POST' \
 9d871bac-f99c-4123-be7b-b391009a59db
 ```
 
+Pentru a trimite un corp HTML, folosiți doar [tag-urile permise](api-reference.md#html-in-corpul-mesajului) și nu utilizați CSS inline:
+
+```json
+ "body": {
+ "ro": "<p>Stimate utilizator,</p><p>Cererea dumneavoastră a fost <strong>înregistrată</strong>.</p>",
+ "en": "<p>Dear user,</p><p>Your request has been <strong>registered</strong>.</p>",
+ "ru": "<p>Уважаемый пользователь,</p><p>Ваш запрос был <strong>зарегистрирован</strong>.</p>"
+ }
+```
+
 Pentru a adăuga un atașament la cererea de notificare, trebuie să includeți următoarea secțiune în corpul cererii.
 
 ```json

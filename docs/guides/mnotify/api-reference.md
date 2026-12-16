@@ -286,14 +286,14 @@ Pentru erorile rezultate din cererile REST, MNotify returnează coduri de stare 
 | Membru | Tip | Obligatoriu/Opțional | Descriere |
 |--------|------|-------------------|-------------|
 | UserId | string | Opțional | Câmpul trebuie completat cu IDNP-ul utilizatorului, în cazul în care expeditorul notificării nu este o notificare de sistem |
-| Subject | ContentLanguage | Obligatoriu | Subiectul notificării |
-| Body | ContentLanguage | Obligatoriu | Corpul notificării. Se acceptă cod HTML brut |
-| BodyShort | ContentLanguage | Obligatoriu | Mesajul scurt al notificării. Trebuie transmis prin canalele de mesagerie instantanee, în mai multe limbi |
+| Subject | ContentLanguage | Obligatoriu | Subiectul notificării. Consultați [limitele de lungime](#limite-de-lungime) |
+| Body | ContentLanguage | Obligatoriu | Corpul notificării. Se acceptă HTML, folosind doar [tag-urile permise](#html-in-corpul-mesajului); CSS-ul inline este eliminat. Consultați [limitele de lungime](#limite-de-lungime) |
+| BodyShort | ContentLanguage | Obligatoriu | Mesajul scurt al notificării. Trebuie transmis prin canalele de mesagerie instantanee, în mai multe limbi. Consultați [limitele de lungime](#limite-de-lungime) |
 | Priority | Priority | Obligatoriu | Prioritatea notificării. Este o enumerare. |
 | Template | ContentTemplate | Opțional | Șablonul de notificare care urmează a fi utilizat pentru mesajul de notificare |
 | Recipients | RecipientIdentifierDto[] | Obligatoriu | Lista destinatarilor notificării |
 | ResolutionPolicy | IdrPolicy | Opțional | Politica de rezolvare ajută la identificarea destinatarului din IDNO, Numărul Cadastral IDNV și numărul de înmatriculare al vehiculului |
-| Attachments | Attachment[] | Opțional | Atașamentele notificării. Sunt permise formate limitate (.jpeg, .jpg, .png, .txt, .pdf, .csv, .xls). Dimensiunea maximă a atașamentelor nu trebuie să depășească 10 Mb. |
+| Attachments | Attachment[] | Opțional | Atașamentele notificării. Sunt permise formate limitate (.jpeg, .jpg, .png, .txt, .pdf, .csv, .xls). Se acceptă cel mult 20 de atașamente per mesaj. Dimensiunea maximă a unui atașament este de 10 MB. |
 
 ### ContentTemplate
 
@@ -354,9 +354,9 @@ Pentru erorile rezultate din cererile REST, MNotify returnează coduri de stare 
 |--------|------|-------------------|-------------|
 | Name | string (50) | Obligatoriu | Denumirea șablonului |
 | Description | string | Obligatoriu | Descrierea șablonului |
-| Subject | ContentLanguage | Obligatoriu | Subiectul notificării din șablon |
-| Body | ContentLanguage | Obligatoriu | Corpul notificării din șablon |
-| BodyShort | ContentLanguage | Obligatoriu | Corpul scurt al notificării din șablon |
+| Subject | ContentLanguage | Obligatoriu | Subiectul notificării din șablon. Consultați [limitele de lungime](#limite-de-lungime) |
+| Body | ContentLanguage | Obligatoriu | Corpul notificării din șablon. Se acceptă HTML, folosind doar [tag-urile permise](#html-in-corpul-mesajului); CSS-ul inline este eliminat. Consultați [limitele de lungime](#limite-de-lungime) |
+| BodyShort | ContentLanguage | Obligatoriu | Corpul scurt al notificării din șablon. Consultați [limitele de lungime](#limite-de-lungime) |
 
 ---
 
@@ -389,9 +389,8 @@ Pentru erorile rezultate din cererile REST, MNotify returnează coduri de stare 
 | Membru | Descriere |
 |--------|-------------|
 | Email | Canalul de livrare a notificării este e-mail-ul. |
-| SMS | Canalul de livrare a notificării este un mesaj SMS. |
-| Viber | Canalul de livrare a notificării este Viber. |
 | Web push | Canalul de livrare a notificării este browser-ul (web push). |
+| EVO app | Canalul de livrare a notificării este o notificare push în aplicația EVO. Nu toate instituțiile au dreptul să trimită notificări push. |
 | MCabinet | Notificarea este transmisă către MCabinet. |
 
 ---
@@ -401,7 +400,39 @@ Pentru erorile rezultate din cererile REST, MNotify returnează coduri de stare 
 | Denumire câmp | Condiții de validare |
 |------------|----------------------|
 | IDNP | strict 13 cifre |
-| Adresă de e-mail | caracter@caracter.caracter |
-| Dimensiunea corpului mesajului | fără atașament - 15 MB<br>cu atașamente - 10 MB |
-| Lungimea subiectului | e-mail - 41 de caractere<br>SMS - 160 de caractere |
+| Adresă de e-mail | caracter@caracter.caracter<br>adresele din domeniul .ru nu sunt permise |
+| Atașamente per mesaj | maximum 20 |
+| Dimensiunea atașamentului | maximum 10 MB per atașament |
+| Lungimea câmpurilor mesajului (denumirea campaniei, subiect, corp, titlul și textul notificării push) | Consultați [Reguli privind conținutul mesajelor](#reguli-privind-continutul-mesajelor) |
 | Anularea cererii de notificare | cererea de notificare nu poate fi anulată dacă:<br>- canalul de notificare nu suportă această operațiune<br>- notificarea a fost deja livrată |
+
+## Reguli privind conținutul mesajelor
+
+Aceste reguli se aplică cererilor de notificare (`POST /api/Notification`) și șabloanelor (`POST /api/Template`, `PUT /api/Template/{id}`).
+
+### Limite de lungime
+
+| Câmp | Limită |
+|------|--------|
+| Denumirea campaniei | 60 de caractere |
+| Subiect | 41 de caractere |
+| Body | 4000 de caractere |
+| BodyShort | 800 de caractere |
+| Titlul notificării push (web push, aplicația EVO) | 40 de caractere |
+| Textul notificării push (web push, aplicația EVO) | 400 de caractere |
+
+### HTML în corpul mesajului
+
+Câmpul `Body` acceptă HTML. Folosiți doar tag-urile din lista de mai jos.
+
+| Categorie | Tag-uri |
+|-----------|---------|
+| Text și structură | `<p>`, `<br>`, `<div>`, `<span>`, `<blockquote>`, `<hr>` |
+| Formatare | `<strong>`, `<b>`, `<em>`, `<i>`, `<u>`, `<s>` |
+| Titluri | `<h1>`, `<h2>`, `<h3>`, `<h4>`, `<h5>`, `<h6>` |
+| Liste | `<ul>`, `<ol>`, `<li>` |
+| Link-uri | `<a>` |
+| Tabele | `<table>`, `<caption>`, `<colgroup>`, `<col>`, `<thead>`, `<tbody>`, `<tfoot>`, `<tr>`, `<th>`, `<td>` |
+
+!!! warning "Fără CSS inline"
+    Nu utilizați CSS inline. Atributele `style` sunt eliminate din mesaj înainte de livrare, astfel încât culorile, fonturile, spațierea și orice aranjare în pagină care depinde de acestea nu vor apărea la destinatar. Formatați conținutul doar cu tag-urile de mai sus.

@@ -2,11 +2,11 @@
 
 MNotify este un serviciu guvernamental de notificări electronice, conceput pentru a transmite notificări către destinatari prin diferite canale de notificare, pentru a informa despre evenimente legate de serviciile publice sau alte comunicări relevante.
 
-În prezent, MNotify suportă ca și canale de livrare: e-mail, notificări push EVO (până la finele anului 2026), Viber, Telegram și MCabinet. Proprietatea IDNP este obligatorie la specificarea identității destinatarului notificării.
+În prezent, MNotify suportă ca și canale de livrare: e-mail, notificări push EVO, Telegram și MCabinet. Nu toate instituțiile au dreptul să trimită notificări push. Proprietatea IDNP este obligatorie la specificarea identității destinatarului notificării.
 
 ## Pe scurt
 
-**Ce este.** Serviciul guvernamental de notificări: instituțiile îl utilizează pentru a transmite comunicări oficiale persoanelor fizice și juridice prin canalele active ale destinatarului (e-mail, web push, Viber, Telegram, cabinet personal). Sistemul integrator transmite o singură cerere, identificând destinatarul prin IDNP sau alt identificator acceptat; selectarea canalului și livrarea efectivă sunt gestionate de MNotify. Serviciul oferă de asemenea gestionarea contactelor, gestionarea șabloanelor și acces la istoricul notificărilor transmise.
+**Ce este.** Serviciul guvernamental de notificări: instituțiile îl utilizează pentru a transmite comunicări oficiale persoanelor fizice și juridice prin canalele active ale destinatarului (e-mail, web push, Telegram, cabinet personal). Sistemul integrator transmite o singură cerere, identificând destinatarul prin IDNP sau alt identificator acceptat; selectarea canalului și livrarea efectivă sunt gestionate de MNotify. Serviciul oferă de asemenea gestionarea contactelor, gestionarea șabloanelor și acces la istoricul notificărilor transmise.
 
 **Temei normativ.** HG nr. 376/2020 cu privire la serviciul guvernamental de notificări electronice (MNotify) — pct. 3 — desemnarea posesorului și deținătorului.
 
@@ -78,7 +78,7 @@ Suplimentar, MNotify oferă următoarele funcționalități extinse:
 
 Acest document descrie interfețele tehnice expuse de MNotify pentru sistemele informaționale ale Expeditorilor care vor utiliza MNotify în scopuri de notificare.
 
-Acest ghid se adresează dezvoltatorilor interesați în integrarea diverselor sisteme cu API-ul MNotify pentru trimiterea notificărilor prin (e-mail, SMS, web push, Telegram, portalul cetățeanului, etc.) utilizând serviciul guvernamental de notificări electronice.
+Acest ghid se adresează dezvoltatorilor interesați în integrarea diverselor sisteme cu API-ul MNotify pentru trimiterea notificărilor prin (e-mail, web push, aplicația EVO, Telegram, portalul cetățeanului, etc.) utilizând serviciul guvernamental de notificări electronice.
 
 Acest document conține informațiile relevante necesare pentru o înțelegere completă a MNotify din perspectiva integrării. Include exemple de scenarii de integrare pentru diferite tehnologii.
 

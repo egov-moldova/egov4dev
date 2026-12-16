@@ -52,6 +52,16 @@ curl -X 'POST' \
 9d871bac-f99c-4123-be7b-b391009a59db
 ```
 
+To send an HTML body, use only the [allowed tags](api-reference.md#html-in-the-message-body) and no inline CSS:
+
+```json
+ "body": {
+ "ro": "<p>Stimate utilizator,</p><p>Cererea dumneavoastră a fost <strong>înregistrată</strong>.</p>",
+ "en": "<p>Dear user,</p><p>Your request has been <strong>registered</strong>.</p>",
+ "ru": "<p>Уважаемый пользователь,</p><p>Ваш запрос был <strong>зарегистрирован</strong>.</p>"
+ }
+```
+
 To add an attachment to the notification request, you need to include the following section in the request body.
 
 ```json

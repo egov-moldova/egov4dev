@@ -158,7 +158,7 @@ Acest serviciu aduce beneficii semnificative în ceea ce privește flexibilitate
 
 ## <img src="../assets/logos/mnotify-logo.png" alt="mnotify logo" width="30" align="left" style="margin: 5px 10px 0 0;"/> **mnotify** – serviciul de notificări
 
-<a href="https://mnotify.gov.md/">MNotify</a> este platforma de notificări electronice care permite instituțiilor publice să trimită notificări oficiale cetățenilor și mediului de afaceri prin mai multe canale, precum email, SMS, aplicații mobile sau portalul MCabinet.
+<a href="https://mnotify.gov.md/">MNotify</a> este platforma de notificări electronice care permite instituțiilor publice să trimită notificări oficiale cetățenilor și mediului de afaceri prin mai multe canale, precum email, aplicații mobile sau portalul MCabinet.
 
 Notificările trimise prin MNotify țin cetățenii informați cu privire la amenzi, plăți, termene limită, indemnizații și alte obligații sau drepturi. Sistemul îmbunătățește comunicarea dintre guvern și cetățeni, asigurând transparență și eficiență.
 

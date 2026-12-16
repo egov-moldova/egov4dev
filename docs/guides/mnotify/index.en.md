@@ -2,11 +2,11 @@
 
 MNotify is a government electronic notification service designed to send notifications to recipients through different notification channels, to inform about events related to public services, or other relevant notices.
 
-Currently, MNotify supports e-mail, EVO push notifications (by the end of 2026), Viber, Telegram and MCabinet as a delivery channel. IDNP property is required when specifying a notification identity. 
+Currently, MNotify supports e-mail, EVO push notifications, Telegram and MCabinet as a delivery channel. Not all institutions are allowed to send push notifications. IDNP property is required when specifying a notification identity. 
 
 ## At a glance
 
-**What it is.** The government notification service: institutions use it to send official notices to natural persons and legal entities over the channels the recipient has active (e-mail, web push, Viber, Telegram, personal cabinet). The integrating system sends a single request, identifying the recipient by IDNP or another accepted identifier; channel selection and actual delivery are handled by MNotify. The service also offers contact management, template management and access to the history of notifications sent.
+**What it is.** The government notification service: institutions use it to send official notices to natural persons and legal entities over the channels the recipient has active (e-mail, web push, Telegram, personal cabinet). The integrating system sends a single request, identifying the recipient by IDNP or another accepted identifier; channel selection and actual delivery are handled by MNotify. The service also offers contact management, template management and access to the history of notifications sent.
 
 **Legal basis.** HG nr. 376/2020 cu privire la serviciul guvernamental de notificări electronice (MNotify) — pct. 3 — desemnarea posesorului și deținătorului.
 
@@ -78,7 +78,7 @@ In addition, MNotify provides the following extended capabilities:
 
 This document describes the technical interfaces exposed by MNotify for Senders' information systems that will use MNotify for notification purposes
 
-This guide is addressed to developers interested in integrating various systems with the MNotify API to send notifications via (emails, SMS, web push, Telegram, citizen portal, etc.) using the government electronic notification service.
+This guide is addressed to developers interested in integrating various systems with the MNotify API to send notifications via (emails, web push, EVO app, Telegram, citizen portal, etc.) using the government electronic notification service.
 
 This document contains the relevant information required for a complete understanding of MNotify from the integration point of view. It includes samples of integration scenarios for different technologies.
 
