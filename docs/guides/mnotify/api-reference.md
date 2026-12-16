@@ -245,7 +245,7 @@ Pentru erorile rezultate din cererile REST, MNotify returnează coduri de stare 
 | Membru | Tip | Obligatoriu/Opțional | Descriere |
 |--------|------|-------------------|-------------|
 | ID | uuid | Obligatoriu | Identificatorul unic al notificării |
-| Status | NotificationStatus | Obligatoriu | Statusul notificării |
+| Status | [NotificationStatus](reference-values.md#notificationstatus) | Obligatoriu | Statusul notificării |
 | CreatedAt | datetime | Obligatoriu | Data și ora la care a fost solicitată notificarea |
 | LastUpdatedAt | datetime | Obligatoriu | Data și ora la care s-a modificat statusul notificării |
 | CreatedBy | string | Obligatoriu | Identitatea expeditorului |
@@ -256,7 +256,7 @@ Pentru erorile rezultate din cererile REST, MNotify returnează coduri de stare 
 | Membru | Tip | Obligatoriu/Opțional | Descriere |
 |--------|------|-------------------|-------------|
 | Id | uuid | Obligatoriu | Identificatorul unic al notificării |
-| Status | NotificationStatus | Obligatoriu | Statusul notificării |
+| Status | [NotificationStatus](reference-values.md#notificationstatus) | Obligatoriu | Statusul notificării |
 | Recipients | RecipientMessagesDto[] | Opțional | Lista destinatarilor cu mesajele rezolvate în funcție de preferințele de canal |
 
 ### RecipientMessagesDto
@@ -274,8 +274,8 @@ Pentru erorile rezultate din cererile REST, MNotify returnează coduri de stare 
 |--------|------|-------------------|-------------|
 | MessageId | uuid | Obligatoriu | Identificatorul unic al mesajului de notificare |
 | Subject | string | Obligatoriu | Subiectul mesajului. Identic cu subiectul cererii de notificare |
-| Status | NotificationStatus | Obligatoriu | Statusul notificării |
-| Channel | Channel | Obligatoriu | Enumerarea canalului prin care a fost trimis mesajul |
+| Status | [NotificationStatus](reference-values.md#notificationstatus) | Obligatoriu | Statusul notificării |
+| Channel | [Channel](reference-values.md#channel) | Obligatoriu | Enumerarea canalului prin care a fost trimis mesajul |
 | CreatedAt | datetime | Obligatoriu | Data și ora la care a fost solicitată notificarea |
 | LastUpdatedAt | datetime | Obligatoriu | Data și ora la care s-a modificat statusul notificării |
 | CreatedBy | string | Obligatoriu | Identitatea expeditorului |
@@ -289,7 +289,7 @@ Pentru erorile rezultate din cererile REST, MNotify returnează coduri de stare 
 | Subject | ContentLanguage | Obligatoriu | Subiectul notificării. Consultați [limitele de lungime](#limite-de-lungime) |
 | Body | ContentLanguage | Obligatoriu | Corpul notificării. Se acceptă HTML, folosind doar [tag-urile permise](#html-in-corpul-mesajului); CSS-ul inline este eliminat. Consultați [limitele de lungime](#limite-de-lungime) |
 | BodyShort | ContentLanguage | Obligatoriu | Mesajul scurt al notificării. Trebuie transmis prin canalele de mesagerie instantanee, în mai multe limbi. Consultați [limitele de lungime](#limite-de-lungime) |
-| Priority | Priority | Obligatoriu | Prioritatea notificării. Este o enumerare. |
+| Priority | [Priority](reference-values.md#priority) | Obligatoriu | Prioritatea notificării. Este o enumerare. |
 | Template | ContentTemplate | Opțional | Șablonul de notificare care urmează a fi utilizat pentru mesajul de notificare |
 | Recipients | RecipientIdentifierDto[] | Obligatoriu | Lista destinatarilor notificării |
 | ResolutionPolicy | IdrPolicy | Opțional | Politica de rezolvare ajută la identificarea destinatarului din IDNO, Numărul Cadastral IDNV și numărul de înmatriculare al vehiculului |
@@ -315,7 +315,7 @@ Pentru erorile rezultate din cererile REST, MNotify returnează coduri de stare 
 | Membru | Tip | Obligatoriu/Opțional | Descriere |
 |--------|------|-------------------|-------------|
 | Value | string | Obligatoriu | Valoarea de contact. De exemplu, dacă tipul este Email, valoarea trebuie să fie o adresă de e-mail validă |
-| Type | string | Obligatoriu | Type poate avea o valoare string din enumerarea Channel |
+| Type | string | Obligatoriu | Type poate avea o valoare string din enumerarea [Channel](reference-values.md#channel) |
 
 ### IdrPolicy
 
@@ -360,38 +360,9 @@ Pentru erorile rezultate din cererile REST, MNotify returnează coduri de stare 
 
 ---
 
-## Enumerări
+## Valori de referință
 
-### Priority
-
-| Membru | Descriere |
-|--------|-------------|
-| Medium | Notificarea nu are o importanță specifică. |
-| Low | Importanța notificării este scăzută. |
-| High | Importanța notificării este ridicată. |
-
-### NotificationStatus
-
-| Membru | Descriere |
-|--------|-------------|
-| Pending | Cererea de notificare a fost pusă în coada de transmitere. |
-| Resolving | Destinatarii finali sunt în curs de identificare, iar preferințele lor sunt citite. |
-| Sending | Notificarea finală este pregătită pentru a fi trimisă către destinatarul rezolvat și canalul de notificare identificat. |
-| Sent | Notificarea a fost trimisă către canalul de notificare. |
-| Delivered | Canalul de notificare a confirmat livrarea notificării. |
-| Read | Destinatarul confirmă că a citit notificarea. |
-| Cancelling | Cererea de notificare este în curs de anulare. |
-| Cancelled | Cererea de notificare a fost anulată cu succes. |
-| Failed | Cererea de notificare nu a fost transmisă tuturor canalelor destinatarilor (cu excepția canalului MCabinet). Cererea de notificare eșuată a eșuat, iar codul de eroare este inclus în răspunsul cu statusul notificării. |
-
-### Channel
-
-| Membru | Descriere |
-|--------|-------------|
-| Email | Canalul de livrare a notificării este e-mail-ul. |
-| Web push | Canalul de livrare a notificării este browser-ul (web push). |
-| EVO app | Canalul de livrare a notificării este o notificare push în aplicația EVO. Nu toate instituțiile au dreptul să trimită notificări push. |
-| MCabinet | Notificarea este transmisă către MCabinet. |
+Valorile enumerărilor `Priority`, `NotificationStatus` și `Channel` sunt descrise în pagina [Valori de referință](reference-values.md).
 
 ---
 

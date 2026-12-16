@@ -78,6 +78,7 @@ nav:
           - Connection steps: guides/mnotify/process.md
           - Integration development: guides/mnotify/integration-development.md
           - API reference: guides/mnotify/api-reference.md
+          - Reference values: guides/mnotify/reference-values.md
           - Examples: guides/mnotify/examples.md
           - Change log: guides/mnotify/change-log.md
       - MDelivery:
@@ -156,6 +157,7 @@ plugins:
             Response validation: Validarea răspunsului
             Testing: Testare
             Integration: Integrare
+            Reference values: Valori de referință
         - locale: en
           name: English
           build: true

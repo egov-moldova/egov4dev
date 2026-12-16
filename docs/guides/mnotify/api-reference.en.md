@@ -245,7 +245,7 @@ For errors resulting from REST requests, MNotify returns standard HTTP Status co
 | Member | Type | Required/Optional | Description |
 |--------|------|-------------------|-------------|
 | ID | uuid | Required | Notification unique identifier |
-| Status | NotificationStatus | Required | Notification status |
+| Status | [NotificationStatus](reference-values.md#notificationstatus) | Required | Notification status |
 | CreatedAt | datetime | Required | Date and time when the Notification was requested |
 | LastUpdatedAt | datetime | Required | Date and time when the status of the Notification was changed |
 | CreatedBy | string | Required | Identity of the Sender |
@@ -256,7 +256,7 @@ For errors resulting from REST requests, MNotify returns standard HTTP Status co
 | Member | Type | Required/Optional | Description |
 |--------|------|-------------------|-------------|
 | Id | uuid | Required | Notification unique identifier |
-| Status | NotificationStatus | Required | Notification status |
+| Status | [NotificationStatus](reference-values.md#notificationstatus) | Required | Notification status |
 | Recipients | RecipientMessagesDto[] | Optional | List of recipients with resolved messages per channel preferences |
 
 ### RecipientMessagesDto
@@ -274,8 +274,8 @@ For errors resulting from REST requests, MNotify returns standard HTTP Status co
 |--------|------|-------------------|-------------|
 | MessageId | uuid | Required | Notification Message unique identifier |
 | Subject | string | Required | The message subject. Same as the Notification request subject |
-| Status | NotificationStatus | Required | Notification status |
-| Channel | Channel | Required | Enumeration of the Channel through the message sent |
+| Status | [NotificationStatus](reference-values.md#notificationstatus) | Required | Notification status |
+| Channel | [Channel](reference-values.md#channel) | Required | Enumeration of the Channel through the message sent |
 | CreatedAt | datetime | Required | Date and time when the Notification was requested |
 | LastUpdatedAt | datetime | Required | Date and time when the status of the Notification was changed |
 | CreatedBy | string | Required | Identity of the Sender |
@@ -289,7 +289,7 @@ For errors resulting from REST requests, MNotify returns standard HTTP Status co
 | Subject | ContentLanguage | Required | The notification subject. See [length limits](#length-limits) |
 | Body | ContentLanguage | Required | The notification body. HTML is accepted, using only the [allowed tags](#html-in-the-message-body); inline CSS is stripped. See [length limits](#length-limits) |
 | BodyShort | ContentLanguage | Required | The notification short message. It should be sent through instant message channels in multiple languages. See [length limits](#length-limits) |
-| Priority | Priority | Required | The priority of notification. It is Enumerable. |
+| Priority | [Priority](reference-values.md#priority) | Required | The priority of notification. It is Enumerable. |
 | Template | ContentTemplate | Optional | The notification template to be used for the notification message |
 | Recipients | RecipientIdentifierDto[] | Required | The list of recipients for the notification |
 | ResolutionPolicy | IdrPolicy | Optional | The resolution policy helps to identify the recipient from IDNO, Cadastral Number IDNV, and vehicle plate number |
@@ -315,7 +315,7 @@ For errors resulting from REST requests, MNotify returns standard HTTP Status co
 | Member | Type | Required/Optional | Description |
 |--------|------|-------------------|-------------|
 | Value | string | Required | Contact value. For example, if the type is Email, then a value should be a valid email contact |
-| Type | string | Required | Type can take a string value of Channel enumerator |
+| Type | string | Required | Type can take a string value of [Channel](reference-values.md#channel) enumerator |
 
 ### IdrPolicy
 
@@ -360,38 +360,9 @@ For errors resulting from REST requests, MNotify returns standard HTTP Status co
 
 ---
 
-## Enumerations
+## Reference values
 
-### Priority
-
-| Member | Description |
-|--------|-------------|
-| Medium | The notification does not have any specific importance. |
-| Low | The importance of the notification is low. |
-| High | The importance of the notification is high. |
-
-### NotificationStatus
-
-| Member | Description |
-|--------|-------------|
-| Pending | The notification request was enqueued for sending. |
-| Resolving | The final recipients are being identified, and their preferences are being read. |
-| Sending | The final notification is ready to be sent to the resolved recipient and the identified Notification Channel. |
-| Sent | The notification was sent to the Notification Channel. |
-| Delivered | Notification Channel acknowledged notification delivery. |
-| Read | The recipient confirms notification was read. |
-| Cancelling | The notification request is in the process of being cancelled. |
-| Cancelled | The notification request was successfully canceled. |
-| Failed | The notification request was not sent to all recipient channels (except the MCabinet channel). Failed notification request failed, and failure code is included in the notification status response. |
-
-### Channel
-
-| Member | Description |
-|--------|-------------|
-| Email | The notification delivery channel is e-mail. |
-| Web push | The notification delivery channel is browser(web push). |
-| EVO app | The notification delivery channel is a push notification to the EVO app. Not all institutions are allowed to send push notifications. |
-| MCabinet | The notification is sent to MCabinet. |
+The values of the `Priority`, `NotificationStatus` and `Channel` enumerations are described on the [Reference values](reference-values.md) page.
 
 ---
 
