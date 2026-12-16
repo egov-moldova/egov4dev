@@ -51,7 +51,7 @@
 | SAML | Security Assertion Markup Language |
 | SHA | Algoritm securizat de dispersie (Secure Hash Algorithm) |
 | Share | Toate documentele partajate de principalul curent către alte persoane |
-| Shortbody | Forma scurtă a conținutului mesajului, pentru notificări, altele decât email și MCabinet |
+| Shortbody | Forma scurtă a conținutului mesajului, pentru notificări, altele decât email și EVO cabinet |
 | SLO | Deautentificare unică (Single logout) |
 | SOAP | Simple Object Access Protocol |
 | SSO | Autentificare unică (Single sign-on) |

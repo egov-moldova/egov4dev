@@ -104,7 +104,7 @@ Beneficiile tehnologice și organizaționale ale oferirii instrumentului de găz
 - încurajarea schimbului electronic de documente între autoritățile publice din Republica Moldova;
 - crearea condițiilor pentru implementarea unor soluții software pentru crearea și gestionarea arhivelor electronice;
 - un mecanism eficient pentru schimbul automat de date între sistemele informaționale cu care va interacționa Serviciul de Găzduire și Partajare a Documentelor (MDocs);
-- integrarea cu serviciile platformelor guvernamentale (MPass, MSign, MNotify, MLog, MPower, MCabinet, MDelivery, MWallet, MConnect, Catalogul Semantic, Portalul Date Deschise);
+- integrarea cu serviciile platformelor guvernamentale (MPass, MSign, MNotify, MLog, MPower, EVO cabinet, MDelivery, MWallet, MConnect, Catalogul Semantic, Portalul Date Deschise);
 - o interfață de utilizator unică, intuitivă și ergonomică;
 - facilități performante de gestionare, configurare și dezvoltare dinamică.
 

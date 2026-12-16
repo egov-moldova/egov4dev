@@ -41,7 +41,7 @@ Each platform exposes a documented technical interface. The table below is the q
 | MPay | Payments for public services | SOAP with signed messages |
 | MPower | Delegation of representation rights | REST |
 | MConnect Events | Event production and consumption | REST |
-| MNotify | Notifications (e-mail, push, Telegram, MCabinet) | REST |
+| MNotify | Notifications (e-mail, push, Telegram, EVO cabinet) | REST |
 | MDelivery | Delivery of official documents | SOAP and REST |
 | MDocs | Document storage and exchange | REST |
 | MLog | Legal event logging | REST |

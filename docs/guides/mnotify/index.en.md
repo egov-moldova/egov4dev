@@ -2,11 +2,11 @@
 
 MNotify is a government electronic notification service designed to send notifications to recipients through different notification channels, to inform about events related to public services, or other relevant notices.
 
-Currently, MNotify supports e-mail, EVO push notifications, Telegram and MCabinet as a delivery channel. Not all institutions are allowed to send push notifications. IDNP property is required when specifying a notification identity. 
+Currently, MNotify supports e-mail, EVO push notifications, Telegram and EVO cabinet as a delivery channel. Not all institutions are allowed to send push notifications. IDNP property is required when specifying a notification identity. 
 
 ## At a glance
 
-**What it is.** The government notification service: institutions use it to send official notices to natural persons and legal entities over the channels the recipient has active (e-mail, web push, Telegram, personal cabinet). The integrating system sends a single request, identifying the recipient by IDNP or another accepted identifier; channel selection and actual delivery are handled by MNotify. The service also offers contact management, template management and access to the history of notifications sent.
+**What it is.** The government notification service: institutions use it to send official notices to natural persons and legal entities over the channels the recipient has active (e-mail, web push, Telegram, EVO cabinet). The integrating system sends a single request, identifying the recipient by IDNP or another accepted identifier; channel selection and actual delivery are handled by MNotify. The service also offers contact management, template management and access to the history of notifications sent.
 
 **Legal basis.** HG nr. 376/2020 cu privire la serviciul guvernamental de notificări electronice (MNotify) — pct. 3 — desemnarea posesorului și deținătorului.
 
@@ -68,7 +68,7 @@ Secondary: project managers and compliance officers preparing the agreement with
 
 In addition, MNotify provides the following extended capabilities:
 
-* **Contact management** – The system offers tools to add new user contacts and list existing ones. It also allows setting a preferred language for the user. Furthermore, MNotify can verify whether a user exists in the system and whether they have at least one active channel, excluding the personal cabinet.
+* **Contact management** – The system offers tools to add new user contacts and list existing ones. It also allows setting a preferred language for the user. Furthermore, MNotify can verify whether a user exists in the system and whether they have at least one active channel, excluding EVO cabinet.
 
 * **Notification history access** – MNotify provides tools to retrieve the list of notifications sent by the sender's information system. It also supports extracting the list of notifications delivered to a specific user based on their IDNP.
 

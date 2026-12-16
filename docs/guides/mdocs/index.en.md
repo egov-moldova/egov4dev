@@ -104,7 +104,7 @@ The technological and organizational benefits of providing the file hosting and 
 - encouraging electronic exchange of documents between public authorities in the Republic of Moldova;
 - creating conditions for the implementation of software for the creation and management of electronic archives;
 - an efficient mechanism for automatic data exchange between the information systems with which the Document Hosting and Sharing Service (MDocs) will interact;
-- integration with government platform services (MPass, MSign, MNotify, MLog, MPower, MCabinet, MDelivery, MWallet, MConnect, Semantic Catalog, Open Data Portal);
+- integration with government platform services (MPass, MSign, MNotify, MLog, MPower, EVO cabinet, MDelivery, MWallet, MConnect, Semantic Catalog, Open Data Portal);
 - a single intuitive and ergonomic user interface;
 - high-performance management, configuration and dynamic development facilities.
 

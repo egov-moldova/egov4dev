@@ -2,11 +2,11 @@
 
 MNotify este un serviciu guvernamental de notificări electronice, conceput pentru a transmite notificări către destinatari prin diferite canale de notificare, pentru a informa despre evenimente legate de serviciile publice sau alte comunicări relevante.
 
-În prezent, MNotify suportă ca și canale de livrare: e-mail, notificări push EVO, Telegram și MCabinet. Nu toate instituțiile au dreptul să trimită notificări push. Proprietatea IDNP este obligatorie la specificarea identității destinatarului notificării.
+În prezent, MNotify suportă ca și canale de livrare: e-mail, notificări push EVO, Telegram și EVO cabinet. Nu toate instituțiile au dreptul să trimită notificări push. Proprietatea IDNP este obligatorie la specificarea identității destinatarului notificării.
 
 ## Pe scurt
 
-**Ce este.** Serviciul guvernamental de notificări: instituțiile îl utilizează pentru a transmite comunicări oficiale persoanelor fizice și juridice prin canalele active ale destinatarului (e-mail, web push, Telegram, cabinet personal). Sistemul integrator transmite o singură cerere, identificând destinatarul prin IDNP sau alt identificator acceptat; selectarea canalului și livrarea efectivă sunt gestionate de MNotify. Serviciul oferă de asemenea gestionarea contactelor, gestionarea șabloanelor și acces la istoricul notificărilor transmise.
+**Ce este.** Serviciul guvernamental de notificări: instituțiile îl utilizează pentru a transmite comunicări oficiale persoanelor fizice și juridice prin canalele active ale destinatarului (e-mail, web push, Telegram, EVO cabinet). Sistemul integrator transmite o singură cerere, identificând destinatarul prin IDNP sau alt identificator acceptat; selectarea canalului și livrarea efectivă sunt gestionate de MNotify. Serviciul oferă de asemenea gestionarea contactelor, gestionarea șabloanelor și acces la istoricul notificărilor transmise.
 
 **Temei normativ.** HG nr. 376/2020 cu privire la serviciul guvernamental de notificări electronice (MNotify) — pct. 3 — desemnarea posesorului și deținătorului.
 
@@ -68,7 +68,7 @@ Secundar: managerii de proiect și responsabilii de conformitate care pregătesc
 
 Suplimentar, MNotify oferă următoarele funcționalități extinse:
 
-* **Gestionarea contactelor** – Sistemul oferă instrumente pentru adăugarea de contacte noi de utilizatori și listarea celor existente. De asemenea, permite setarea unei limbi preferate pentru utilizator. Mai mult, MNotify poate verifica dacă un utilizator există în sistem și dacă acesta are cel puțin un canal activ, exceptând cabinetul personal.
+* **Gestionarea contactelor** – Sistemul oferă instrumente pentru adăugarea de contacte noi de utilizatori și listarea celor existente. De asemenea, permite setarea unei limbi preferate pentru utilizator. Mai mult, MNotify poate verifica dacă un utilizator există în sistem și dacă acesta are cel puțin un canal activ, exceptând EVO cabinet.
 
 * **Acces la istoricul notificărilor** – MNotify oferă instrumente pentru extragerea listei de notificări transmise de sistemul informațional al expeditorului. De asemenea, permite extragerea listei de notificări livrate unui anumit utilizator, în baza IDNP-ului acestuia.
 

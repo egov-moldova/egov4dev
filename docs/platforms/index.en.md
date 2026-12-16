@@ -160,7 +160,7 @@ This service brings significant benefits in terms of flexibility, reducing the n
 
 ## <img src="../../assets/logos/mnotify-logo.png" alt="mnotify logo" width="30" align="left" style="margin: 5px 10px 0 0;"/> **mnotify** – notification service
 
-<a href="https://mnotify.gov.md/">MNotify</a> is the platform for electronic notifications that allows public institutions to send official notifications to citizens and businesses via multiple channels, such as email, mobile applications, or the MCabinet portal.  
+<a href="https://mnotify.gov.md/">MNotify</a> is the platform for electronic notifications that allows public institutions to send official notifications to citizens and businesses via multiple channels, such as email, mobile applications, or the EVO cabinet portal.  
 
 Notifications sent through MNotify keep citizens informed about fines, payments, deadlines, allowances, and other obligations or rights. The system improves communication between the government and citizens, ensuring transparency and efficiency.  
 
@@ -190,7 +190,7 @@ MLog provides authorities with the necessary tools to audit activity, detect ano
 
 ## <img src="../../assets/logos/mdocs-logo.png" alt="mdocs logo" width="30" align="left" style="margin: 5px 10px 0 0;"/> **mdocs** – document management platform
 
-[MDocs](../guides/mdocs) is the government platform for the storage and exchange of documents in digital format. It allows public institutions to upload, share, and access documents securely, while citizens can retrieve their documents directly via MCabinet.  
+[MDocs](../guides/mdocs) is the government platform for the storage and exchange of documents in digital format. It allows public institutions to upload, share, and access documents securely, while citizens can retrieve their documents directly via EVO cabinet.  
 
 The platform reduces paper usage, simplifies administrative processes, and ensures compliance with transparency and security standards.  
 

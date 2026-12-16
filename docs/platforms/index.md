@@ -158,7 +158,7 @@ Acest serviciu aduce beneficii semnificative în ceea ce privește flexibilitate
 
 ## <img src="../assets/logos/mnotify-logo.png" alt="mnotify logo" width="30" align="left" style="margin: 5px 10px 0 0;"/> **mnotify** – serviciul de notificări
 
-<a href="https://mnotify.gov.md/">MNotify</a> este platforma de notificări electronice care permite instituțiilor publice să trimită notificări oficiale cetățenilor și mediului de afaceri prin mai multe canale, precum email, aplicații mobile sau portalul MCabinet.
+<a href="https://mnotify.gov.md/">MNotify</a> este platforma de notificări electronice care permite instituțiilor publice să trimită notificări oficiale cetățenilor și mediului de afaceri prin mai multe canale, precum email, aplicații mobile sau portalul EVO cabinet.
 
 Notificările trimise prin MNotify țin cetățenii informați cu privire la amenzi, plăți, termene limită, indemnizații și alte obligații sau drepturi. Sistemul îmbunătățește comunicarea dintre guvern și cetățeni, asigurând transparență și eficiență.
 
@@ -188,7 +188,7 @@ MLog oferă autorităților instrumentele necesare pentru auditarea activități
 
 ## <img src="../assets/logos/mdocs-logo.png" alt="mdocs logo" width="30" align="left" style="margin: 5px 10px 0 0;"/> **mdocs** – platforma de gestionare a documentelor
 
-[MDocs](../guides/mdocs) este platforma guvernamentală pentru stocarea și schimbul de documente în format digital. Aceasta permite instituțiilor publice să încarce, să partajeze și să acceseze documente în mod securizat, în timp ce cetățenii își pot prelua documentele direct prin MCabinet.
+[MDocs](../guides/mdocs) este platforma guvernamentală pentru stocarea și schimbul de documente în format digital. Aceasta permite instituțiilor publice să încarce, să partajeze și să acceseze documente în mod securizat, în timp ce cetățenii își pot prelua documentele direct prin EVO cabinet.
 
 Platforma reduce consumul de hârtie, simplifică procesele administrative și asigură conformitatea cu standardele de transparență și securitate.
 

@@ -51,7 +51,7 @@
 | SAML | Security Assertion Markup Language |
 | SHA | Secure Hash Algorithm |
 | Share | All documents shared by current principal to others |
-| Shortbody | Short form of message content, for notifications other than email and MCabinet |
+| Shortbody | Short form of message content, for notifications other than email and EVO cabinet |
 | SLO | Single logout |
 | SOAP | Simple Object Access Protocol |
 | SSO | Single sign-on |

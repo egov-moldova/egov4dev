@@ -41,7 +41,7 @@ Fiecare platformă expune o interfață tehnică documentată. Tabelul de mai jo
 | MPay | Plăți pentru servicii publice | SOAP cu mesaje semnate |
 | MPower | Delegarea drepturilor de reprezentare | REST |
 | MConnect Events | Producerea și consumul de evenimente | REST |
-| MNotify | Notificări (e-mail, push, Telegram, MCabinet) | REST |
+| MNotify | Notificări (e-mail, push, Telegram, EVO cabinet) | REST |
 | MDelivery | Livrarea documentelor oficiale | SOAP și REST |
 | MDocs | Stocarea și schimbul de documente | REST |
 | MLog | Jurnalizarea evenimentelor cu relevanță juridică | REST |
