@@ -570,7 +570,7 @@ Pentru consumatorii care utilizează limbaje de programare ce suportă blocuri t
       <td>Instrument</td>
       <td>string</td>
       <td>Opțional și nerecomandat</td>
-      <td>Instrumentul de semnare de utilizat, adică omiterea paginii de selectare a instrumentului de semnare. Valori permise: „mobile”, „moldsign”, „nationalid”, „securesign”, „tax”.
+      <td>Instrumentul de semnare de utilizat, adică omiterea paginii de selectare a instrumentului de semnare. Valori permise: „mobile” (semnătura electronică mobilă), „moldsign”, „nationalid” (cartea de identitate cu cip).
       <br> Rețineți că, pentru ca instrumentul „mobile” să funcționeze fără selectarea instrumentului, trebuie să furnizați MSISDN și ExpectedSigner.ID ale semnatarului așteptat.</td>
     </tr>
     <tr>

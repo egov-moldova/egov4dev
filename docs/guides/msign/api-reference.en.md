@@ -570,7 +570,7 @@ The consumers using programming languages that support try… catch blocks, catc
       <td>Instrument</td>
       <td>string</td>
       <td>Optional and not recommended</td>
-      <td>The signing instrument to be used, i.e. skipping signing instrument selection page. Allowed values: "mobile", "moldsign", "nationalid", "securesign", "tax".
+      <td>The signing instrument to be used, i.e. skipping signing instrument selection page. Allowed values: "mobile" (mobile electronic signature), "moldsign", "nationalid" (identity card with chip).
       <br> Note that for "mobile" instrument to work without instrument selection, you have to provide MSISDN and ExpectedSigner.ID of the expected signer.</td>
     </tr>
     <tr>
